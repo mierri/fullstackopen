@@ -40,7 +40,7 @@ Cada subcarpeta de ejercicio (`partX/nombre-del-ejercicio`) es un proyecto indep
 - [x] Parte 9 — TypeScript
 - [x] Parte 10 — React Native ([Rate Repository App](#parte-10--rate-repository-app))
 - [x] Parte 11 — CI/CD ([Pokedex deployment](https://fullstackopen-pockedex.onrender.com))
-- [ ] Parte 12 — Contenedores
+- [x] Parte 12 — Contenedores ([Part 12](./part12))
 - [ ] Parte 13 — Uso de una base de datos relacional
 
 ## Cómo ejecutar un ejercicio
@@ -108,6 +108,13 @@ Pipelines de integración y despliegue continuo configurados con GitHub Actions 
 ### Anecdotes CI/CD (Ejercicios 11.21–11.22)
 
 - **Repositorio independiente**: [https://github.com/mierri/anecdotes-cicd](https://github.com/mierri/anecdotes-cicd)
+
+## Parte 12 — Contenedores
+
+Aplicaciones contenerizadas con Docker, Docker Compose y Nginx como proxy inverso (entornos de desarrollo con hot-reload y volúmenes, y entornos de producción multi-stage con MongoDB, Redis y pruebas E2E con Playwright).
+
+- **Todo App & Respuestas**: [`./part12`](./part12)
+- **My App (Anecdotes Dev & Prod)**: [`./part12/my-app`](./part12/my-app) — repositorio fuente: [https://github.com/mierri/anecdotes-cicd](https://github.com/mierri/anecdotes-cicd)
 
 ## Sobre el curso
 
