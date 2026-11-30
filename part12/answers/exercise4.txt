@@ -1,0 +1,20 @@
+root@26f8969ae0bb:/# apt-get -y install curl
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+...
+Setting up curl ...
+root@26f8969ae0bb:/# curl -sL https://deb.nodesource.com/setup_24.x | bash -
+...
+root@26f8969ae0bb:/# apt-get install -y nodejs
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+...
+Setting up nodejs (24.23.0-1nodesource1) ...
+root@26f8969ae0bb:/# node -v
+v24.23.0
+root@26f8969ae0bb:/# node /usr/src/app/index.js
+Hello World
+root@26f8969ae0bb:/# exit
+exit

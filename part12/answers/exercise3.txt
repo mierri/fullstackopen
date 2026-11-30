@@ -1,0 +1,21 @@
+$ docker start -i 26f8969ae0bb
+root@26f8969ae0bb:/# apt-get update
+Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:2 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:4 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [286 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+...
+Fetched 27.6 MB in 4s (7354 kB/s)
+Reading package lists... Done
+root@26f8969ae0bb:/# apt-get -y install nano
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+...
+Setting up nano ...
+root@26f8969ae0bb:/# nano /usr/src/app/index.js
+root@26f8969ae0bb:/# cat /usr/src/app/index.js
+console.log('Hello World')
