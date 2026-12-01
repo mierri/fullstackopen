@@ -9,7 +9,7 @@ const BlogList = async ({
 }) => {
   const { filter } = await searchParams
   const searchTerm = filter?.trim() ?? ""
-  const allBlogs = getBlogs()
+  const allBlogs = (await getBlogs()).sort((a, b) => b.likes - a.likes)
   const blogs = searchTerm
     ? allBlogs.filter((blog) =>
         blog.title.toLowerCase().includes(searchTerm.toLowerCase())

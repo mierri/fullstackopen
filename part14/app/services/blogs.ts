@@ -1,58 +1,53 @@
-export type Blog = {
-  id: number
-  title: string
-  author: string
-  url: string
-  likes: number
+import { eq, sql } from "drizzle-orm";
+import { db } from "@/db";
+import { blogs, users, type Blog } from "@/db/schema";
+
+export type { Blog };
+
+export async function getBlogs(): Promise<Blog[]> {
+  return await db.select().from(blogs);
 }
 
-const blogs: Blog[] = [
-  {
-    id: 1,
-    title: "React Server Components in Next.js",
-    author: "Dan Abramov",
-    url: "https://react.dev/reference/rsc/server-components",
-    likes: 12,
-  },
-  {
-    id: 2,
-    title: "Full Stack Open Next.js",
-    author: "Matti Luukkainen",
-    url: "https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-nextjs",
-    likes: 25,
-  },
-  {
-    id: 3,
-    title: "Understanding Server Actions",
-    author: "Lee Robinson",
-    url: "https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations",
-    likes: 7,
-  },
-]
-
-let nextId = 4
-
-export const getBlogs = () => {
-  return [...blogs].sort((a, b) => b.likes - a.likes)
+export async function getBlogById(id: number): Promise<Blog | undefined> {
+  const [blog] = await db.select().from(blogs).where(eq(blogs.id, id));
+  return blog;
 }
 
-export const getBlogById = (id: number) => {
-  return blogs.find((blog) => blog.id === id)
-}
+export async function addBlog(
+  title: string,
+  author: string,
+  url: string,
+): Promise<Blog> {
+  const [randomUser] = await db
+    .select({ id: users.id })
+    .from(users)
+    .orderBy(sql`RANDOM()`)
+    .limit(1);
 
-export const addBlog = (title: string, author: string, url: string) => {
-  blogs.push({
-    id: nextId++,
-    title,
-    author,
-    url,
-    likes: 0,
-  })
-}
-
-export const likeBlog = (id: number) => {
-  const blog = blogs.find((b) => b.id === id)
-  if (blog) {
-    blog.likes += 1
+  if (!randomUser) {
+    throw new Error("No users found in the database to assign the blog to");
   }
+
+  const [created] = await db
+    .insert(blogs)
+    .values({
+      title,
+      author,
+      url,
+      likes: 0,
+      userId: randomUser.id,
+    })
+    .returning();
+
+  return created;
+}
+
+export async function likeBlog(id: number): Promise<Blog | undefined> {
+  const [updated] = await db
+    .update(blogs)
+    .set({ likes: sql`${blogs.likes} + 1` })
+    .where(eq(blogs.id, id))
+    .returning();
+
+  return updated;
 }

@@ -9,7 +9,11 @@ const BlogDetails = async ({
   params: Promise<{ id: string }>
 }) => {
   const { id } = await params
-  const blog = getBlogById(Number(id))
+  const blogId = Number(id)
+  if (Number.isNaN(blogId)) {
+    notFound()
+  }
+  const blog = await getBlogById(blogId)
 
   if (!blog) {
     notFound()
