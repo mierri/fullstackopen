@@ -1,16 +1,17 @@
-import { eq, sql } from "drizzle-orm";
-import { db } from "@/db";
-import { blogs, users, type Blog } from "@/db/schema";
+import { and, eq, sql } from "drizzle-orm"
+import { db } from "@/db"
+import { blogs, readingList, type Blog } from "@/db/schema"
+import { getCurrentUser } from "./session"
 
-export type { Blog };
+export type { Blog }
 
 export async function getBlogs(): Promise<Blog[]> {
-  return await db.select().from(blogs);
+  return await db.select().from(blogs)
 }
 
 export async function getBlogById(id: number): Promise<Blog | undefined> {
-  const [blog] = await db.select().from(blogs).where(eq(blogs.id, id));
-  return blog;
+  const [blog] = await db.select().from(blogs).where(eq(blogs.id, id))
+  return blog
 }
 
 export async function addBlog(
@@ -18,14 +19,9 @@ export async function addBlog(
   author: string,
   url: string,
 ): Promise<Blog> {
-  const [randomUser] = await db
-    .select({ id: users.id })
-    .from(users)
-    .orderBy(sql`RANDOM()`)
-    .limit(1);
-
-  if (!randomUser) {
-    throw new Error("No users found in the database to assign the blog to");
+  const user = await getCurrentUser()
+  if (!user) {
+    throw new Error("Not logged in")
   }
 
   const [created] = await db
@@ -35,11 +31,17 @@ export async function addBlog(
       author,
       url,
       likes: 0,
-      userId: randomUser.id,
+      userId: user.id,
     })
-    .returning();
+    .returning()
 
-  return created;
+  await db.insert(readingList).values({
+    userId: user.id,
+    blogId: created.id,
+    read: false,
+  })
+
+  return created
 }
 
 export async function likeBlog(id: number): Promise<Blog | undefined> {
@@ -47,7 +49,47 @@ export async function likeBlog(id: number): Promise<Blog | undefined> {
     .update(blogs)
     .set({ likes: sql`${blogs.likes} + 1` })
     .where(eq(blogs.id, id))
-    .returning();
+    .returning()
 
-  return updated;
+  return updated
+}
+
+export async function isBlogInReadingList(
+  userId: number,
+  blogId: number,
+): Promise<boolean> {
+  const existing = await db.query.readingList.findFirst({
+    where: and(
+      eq(readingList.userId, userId),
+      eq(readingList.blogId, blogId),
+    ),
+  })
+  return Boolean(existing)
+}
+
+export async function addBlogToReadingList(userId: number, blogId: number) {
+  const alreadyAdded = await isBlogInReadingList(userId, blogId)
+  if (!alreadyAdded) {
+    await db.insert(readingList).values({
+      userId,
+      blogId,
+      read: false,
+    })
+  }
+}
+
+export async function getUserReadingList(userId: number) {
+  return await db.query.readingList.findMany({
+    where: eq(readingList.userId, userId),
+    with: {
+      blog: true,
+    },
+  })
+}
+
+export async function markReadingListItemAsRead(id: number, userId: number) {
+  await db
+    .update(readingList)
+    .set({ read: true })
+    .where(and(eq(readingList.id, id), eq(readingList.userId, userId)))
 }
