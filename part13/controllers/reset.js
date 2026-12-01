@@ -1,7 +1,9 @@
 const router = require('express').Router()
-const { Blog, User } = require('../models')
+const { Session, ReadingList, Blog, User } = require('../models')
 
 router.post('/', async (req, res) => {
+  await Session.destroy({ where: {} })
+  await ReadingList.destroy({ where: {} })
   await Blog.destroy({ where: {} })
   await User.destroy({ where: {} })
   res.status(204).end()

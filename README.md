@@ -41,7 +41,7 @@ Cada subcarpeta de ejercicio (`partX/nombre-del-ejercicio`) es un proyecto indep
 - [x] Parte 10 — React Native ([Rate Repository App](#parte-10--rate-repository-app))
 - [x] Parte 11 — CI/CD ([Pokedex deployment](https://fullstackopen-pockedex.onrender.com))
 - [x] Parte 12 — Contenedores ([Part 12](./part12))
-- [ ] Parte 13 — Uso de una base de datos relacional
+- [x] Parte 13 — Uso de una base de datos relacional ([Part 13](./part13))
 
 ## Cómo ejecutar un ejercicio
 

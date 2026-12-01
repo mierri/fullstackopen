@@ -22,12 +22,28 @@ router.post('/', async (req, res, next) => {
 })
 
 router.get('/:id', async (req, res) => {
+  const throughWhere = {}
+  if (req.query.read === 'true') {
+    throughWhere.read = true
+  } else if (req.query.read === 'false') {
+    throughWhere.read = false
+  }
+
   const user = await User.findByPk(req.params.id, {
-    include: {
-      model: Blog,
-      attributes: { exclude: ['userId'] },
-    },
+    attributes: ['name', 'username'],
+    include: [
+      {
+        model: Blog,
+        as: 'readings',
+        attributes: { exclude: ['userId', 'createdAt', 'updatedAt'] },
+        through: {
+          attributes: ['read', 'id'],
+          where: throughWhere,
+        },
+      },
+    ],
   })
+
   if (user) {
     return res.json(user)
   }
