@@ -1,0 +1,26 @@
+{
+  "name": "bloglist-psql",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "start:test": "cross-env TESTING=true node index.js",
+    "test": "cross-env TESTING=true node --test --test-concurrency=1",
+    "migration:down": "node util/rollback.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "cross-env": "^10.1.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.13.1",
+    "sequelize": "^6.37.5",
+    "umzug": "^3.8.3"
+  },
+  "devDependencies": {
+    "axios": "^1.21.1",
+    "nodemon": "^3.1.9"
+  }
+}
