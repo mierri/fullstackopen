@@ -1,14 +1,11 @@
 import Link from "next/link"
-import { Suspense } from "react"
-import { connection } from "next/server"
 import { redirect } from "next/navigation"
 import { getCurrentUser } from "../services/session"
 import { getUserReadingList } from "../services/blogs"
 import { generateApiToken } from "../actions/users"
 import { markAsRead } from "../actions/blogs"
 
-const MeContent = async () => {
-  await connection()
+export default async function MePage() {
   const user = await getCurrentUser()
 
   if (!user) {
@@ -146,13 +143,5 @@ const MeContent = async () => {
         )}
       </section>
     </div>
-  )
-}
-
-export default function MePage() {
-  return (
-    <Suspense fallback={<div className="max-w-2xl mx-auto p-6">Loading profile...</div>}>
-      <MeContent />
-    </Suspense>
   )
 }

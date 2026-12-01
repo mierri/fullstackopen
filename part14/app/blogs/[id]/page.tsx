@@ -1,10 +1,9 @@
-import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { getBlogById, isBlogInReadingList } from "../../services/blogs"
 import { getCurrentUser } from "../../services/session"
 import { addToReadingList, incrementBlogLikes } from "../../actions/blogs"
 
-const BlogDetails = async ({
+const BlogPage = async ({
   params,
 }: {
   params: Promise<{ id: string }>
@@ -86,18 +85,6 @@ const BlogDetails = async ({
         )}
       </div>
     </div>
-  )
-}
-
-const BlogPage = ({
-  params,
-}: {
-  params: Promise<{ id: string }>
-}) => {
-  return (
-    <Suspense fallback={<div className="max-w-2xl mx-auto p-6">Loading blog...</div>}>
-      <BlogDetails params={params} />
-    </Suspense>
   )
 }
 
